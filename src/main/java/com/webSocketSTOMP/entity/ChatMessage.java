@@ -24,12 +24,17 @@ public class ChatMessage {
 
     private String color;
 
+    private String groupName;   // used for group chat
+
+
     @Enumerated(EnumType.STRING)
     private MessageType type;
 
     public enum MessageType{
-        CHAT, PRIVATE_MESSAGE, JOIN, LEAVE, TYPING;
+        CHAT, PRIVATE_MESSAGE,JOIN, LEAVE, TYPING, GROUP_MESSAGE;
     }
+
+
 
     public Long getId() {
         return id;
@@ -85,5 +90,13 @@ public class ChatMessage {
 
     public void setType(MessageType type) {
         this.type = type;
+    }
+
+    public String getGroupName() {
+        return groupName;
+    }
+
+    public void setGroupName(String groupName) {
+        this.groupName = groupName;
     }
 }

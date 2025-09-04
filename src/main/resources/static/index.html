@@ -1,331 +1,176 @@
-<!--<!DOCTYPE html>-->
-<!--<html>-->
-<!--<head>-->
-<!--    <title>WebSocket Chat</title>-->
-<!--    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>-->
-<!--    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>-->
-
-<!--    <style>-->
-<!--        body {-->
-<!--            font-family: Arial, sans-serif;-->
-<!--            background: #f4f4f9;-->
-<!--            display: flex;-->
-<!--            justify-content: center;-->
-<!--            align-items: flex-start;-->
-<!--            padding: 50px;-->
-<!--        }-->
-
-<!--        .chat-container {-->
-<!--            background: #fff;-->
-<!--            width: 500px;-->
-<!--            padding: 20px;-->
-<!--            border-radius: 10px;-->
-<!--            box-shadow: 0px 5px 15px rgba(0,0,0,0.1);-->
-<!--        }-->
-
-<!--        h2 {-->
-<!--            text-align: center;-->
-<!--            color: #333;-->
-<!--        }-->
-
-<!--        label {-->
-<!--            font-weight: bold;-->
-<!--            margin-right: 10px;-->
-<!--        }-->
-
-<!--        input[type="text"] {-->
-<!--            padding: 8px;-->
-<!--            width: 70%;-->
-<!--            border-radius: 5px;-->
-<!--            border: 1px solid #ccc;-->
-<!--        }-->
-
-<!--        button {-->
-<!--            padding: 8px 12px;-->
-<!--            margin: 5px;-->
-<!--            border: none;-->
-<!--            background: #007bff;-->
-<!--            color: white;-->
-<!--            border-radius: 5px;-->
-<!--            cursor: pointer;-->
-<!--            transition: background 0.3s;-->
-<!--        }-->
-
-<!--        button:hover {-->
-<!--            background: #0056b3;-->
-<!--        }-->
-
-<!--        #chat {-->
-<!--            margin-top: 20px;-->
-<!--            height: 300px;-->
-<!--            overflow-y: auto;-->
-<!--            border: 1px solid #ddd;-->
-<!--            padding: 10px;-->
-<!--            border-radius: 5px;-->
-<!--            background: #fafafa;-->
-<!--        }-->
-
-<!--        .chat-message {-->
-<!--            padding: 5px;-->
-<!--            margin-bottom: 5px;-->
-<!--            border-bottom: 1px solid #eee;-->
-<!--        }-->
-
-<!--        .chat-message b {-->
-<!--            color: #333;-->
-<!--        }-->
-
-<!--        .private-message {-->
-<!--            color: #007bff;-->
-<!--        }-->
-<!--        .system-message {-->
-<!--            font-style: italic;-->
-<!--            color: #999;-->
-<!--        }-->
-<!--    </style>-->
-
-
-<!--</head>-->
-<!--<body>-->
-<!--<h2>WebSocket Demo Chat</h2>-->
-
-<!--<label for="userName">Username:</label>-->
-<!--<input type="text" id="userName">-->
-<!--<button onclick="connect()">Connect</button>-->
-<!--<button onclick="disconnect()">Disconnect</button>-->
-<!--<br><br>-->
-
-<!--<label for="message">Message:</label>-->
-<!--<input type="text" id="message">-->
-<!--<button onclick="sendMessage()">Send Public</button>-->
-<!--<button onclick="sendPrivateMessage()">Send Private</button>-->
-<!--<br><br>-->
-
-<!--<div id="chat"></div>-->
-
-<!--<script>-->
-<!--    let stompClient = null;-->
-
-<!--    function connect() {-->
-<!--        const socket = new SockJS('http://192.168.1.117:8080/ws');-->
-<!--        stompClient = Stomp.over(socket);-->
-<!--        const userName = document.getElementById("userName").value;-->
-
-<!--        stompClient.connect({userName: userName}, function (frame) {-->
-<!--            document.getElementById("chat").innerHTML += `<div><b>Connected as ${userName}</b></div>`;-->
-
-<!--            // Public messages-->
-<!--            stompClient.subscribe('/topic/public', function (message) {-->
-<!--                const msg = JSON.parse(message.body);-->
-<!--                document.getElementById("chat").innerHTML += `<div><b>${msg.sender}:</b> ${msg.content}</div>`;-->
-<!--            });-->
-
-<!--            // Private messages-->
-<!--            stompClient.subscribe('/user/queue/private', function (message) {-->
-<!--                const msg = JSON.parse(message.body);-->
-<!--                document.getElementById("chat").innerHTML += `<div style="color:blue;"><b>[PRIVATE] ${msg.sender}:</b> ${msg.content}</div>`;-->
-<!--            });-->
-<!--        });-->
-<!--    }-->
-
-
-<!--    function disconnect() {-->
-<!--        if (stompClient !== null) {-->
-<!--            stompClient.disconnect();-->
-<!--        }-->
-<!--        document.getElementById("chat").innerHTML += "<div><i>Disconnected</i></div>";-->
-<!--    }-->
-
-<!--    function sendMessage() {-->
-<!--        const userName = document.getElementById("userName").value;-->
-<!--        const msg = document.getElementById("message").value;-->
-<!--        stompClient.send("/app/chat.sendMessage", {}, JSON.stringify({-->
-<!--            sender: userName,-->
-<!--            content: msg,-->
-<!--            type: "CHAT"-->
-<!--        }));-->
-<!--    }-->
-
-<!--   function sendPrivateMessage() {-->
-<!--        const sender = document.getElementById("userName").value;-->
-<!--        const recipient = prompt("Enter recipient username:"); // must fill this-->
-<!--        const content = document.getElementById("message").value;-->
-
-<!--        stompClient.send("/app/chat.setPrivateMessage", {}, JSON.stringify({-->
-<!--            sender: sender,-->
-<!--            recipient: recipient,-->
-<!--            content: content,-->
-<!--            type: "PRIVATE_MESSAGE"-->
-<!--        }));-->
-<!--   }-->
-<!--</script>-->
-<!--</body>-->
-<!--</html>-->
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>WebSocket Chat</title>
+    <meta charset="UTF-8">
+    <title>WebSocket Chat Test</title>
     <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f4f9;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            padding: 50px;
-        }
-
-        .chat-container {
-            background: #fff;
-            width: 500px;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
-        }
-
-        h2 {
-            text-align: center;
-            color: #333;
-        }
-
-        label {
-            font-weight: bold;
-            margin-right: 10px;
-        }
-
-        input[type="text"] {
-            padding: 8px;
-            width: 70%;
-            border-radius: 5px;
-            border: 1px solid #ccc;
-        }
-
-        button {
-            padding: 8px 12px;
-            margin: 5px;
-            border: none;
-            background: #007bff;
-            color: white;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-
-        button:hover {
-            background: #0056b3;
-        }
-
-        #chat {
-            margin-top: 20px;
-            height: 300px;
-            overflow-y: auto;
-            border: 1px solid #ddd;
-            padding: 10px;
-            border-radius: 5px;
-            background: #fafafa;
-        }
-
-        .chat-message {
-            padding: 5px;
-            margin-bottom: 5px;
-            border-bottom: 1px solid #eee;
-        }
-
-        .chat-message b {
-            color: #333;
-        }
-
-        .private-message {
-            color: #007bff;
-        }
-
-        .system-message {
-            font-style: italic;
-            color: #999;
-        }
-    </style>
 </head>
 <body>
-<div class="chat-container">
-    <h2>WebSocket Chat</h2>
+<h2>🔹 WebSocket Chat Test</h2>
 
-    <label for="userName">Username:</label>
-    <input type="text" id="userName">
-    <button onclick="connect()">Connect</button>
-    <button onclick="disconnect()">Disconnect</button>
-    <br><br>
+<label>Username: <input type="text" id="username"></label>
+<button onclick="connect()">Connect</button>
+<br><br>
 
-    <label>Message:</label>
-    <input type="text" id="message">
-    <button onclick="sendMessage()">Send Public</button>
-    <button onclick="sendPrivateMessage()">Send Private</button>
-    <br><br>
+<div id="status"></div>
 
-    <div id="chat"></div>
-</div>
+<!-- 🔹 Group Management -->
+<h3>Group Management</h3>
+<input type="text" id="newGroupName" placeholder="Group name">
+<button onclick="createGroup()">Create Group</button>
+<br><br>
+<input type="text" id="memberName" placeholder="Member username">
+<input type="text" id="targetGroup" placeholder="Group name">
+<button onclick="addMember()">Add Member</button>
+<button onclick="removeMember()">Remove Member</button>
+<div id="groupOps"></div>
+
+<!-- 🔹 Public Chat -->
+<h3>Send Public Message</h3>
+<input type="text" id="publicMsg" placeholder="Enter message">
+<button onclick="sendPublicMessage()">Send</button>
+<div id="publicMessages"></div>
+
+<!-- 🔹 Private Chat -->
+<h3>Send Private Message</h3>
+<input type="text" id="recipient" placeholder="Recipient username">
+<input type="text" id="privateMsg" placeholder="Enter message">
+<button onclick="sendPrivateMessage()">Send</button>
+<div id="privateMessages"></div>
+
+<!-- 🔹 Group Chat -->
+<h3>Send Group Message</h3>
+<input type="text" id="groupName" placeholder="Group name">
+<input type="text" id="groupMsg" placeholder="Enter message">
+<button onclick="sendGroupMessage()">Send</button>
+<div id="groupMessages"></div>
 
 <script>
     let stompClient = null;
+    let currentUser = null;
 
+    // ⚡ Important: separate WebSocket URL and REST URL
+    const wsUrl = "http://192.168.1.119:8081/ws";   // WebSocket endpoint
+    const restUrl = "http://192.168.1.119:8081";    // REST base URL
+
+    // ---------------- WebSocket ----------------
     function connect() {
-        const socket = new SockJS('http://192.168.1.109:8080/ws');
+        currentUser = document.getElementById("username").value.trim();
+        if (!currentUser) {
+            alert("Enter username first!");
+            return;
+        }
+
+        const socket = new SockJS(wsUrl);
         stompClient = Stomp.over(socket);
-        const userName = document.getElementById("userName").value;
 
-        stompClient.connect({userName: userName}, function (frame) {
-            document.getElementById("chat").innerHTML += `<div><b>Connected as ${userName}</b></div>`;
+        stompClient.connect({username: currentUser}, function (frame) {
+            document.getElementById("status").innerText = "✅ Connected as " + currentUser;
 
-            // Public messages
-            stompClient.subscribe('/topic/public', function (message) {
-                const msg = JSON.parse(message.body);
-                document.getElementById("chat").innerHTML += `<div><b>${msg.sender}:</b> ${msg.content}</div>`;
+            // Public
+            stompClient.subscribe("/topic/public", function (msg) {
+                showMessage("publicMessages", JSON.parse(msg.body));
             });
 
-            // Private messages
-            stompClient.subscribe('/user/queue/private', function (message) {
-                const msg = JSON.parse(message.body);
-                document.getElementById("chat").innerHTML += `<div style="color:blue;"><b>[PRIVATE] ${msg.sender}:</b> ${msg.content}</div>`;
+            // Private
+            stompClient.subscribe("/queue/private/" + currentUser, function (msg) {
+                showMessage("privateMessages", JSON.parse(msg.body));
             });
+
+            // Example: test group subscription
+            stompClient.subscribe("/topic/group/test-group", function (msg) {
+                showMessage("groupMessages", JSON.parse(msg.body));
+            });
+
+            // Register user
+            stompClient.send("/app/chat.addUser", {}, JSON.stringify({
+                sender: currentUser,
+                type: "JOIN"
+            }));
         });
     }
 
-
-    function disconnect() {
-        if (stompClient !== null) {
-            stompClient.disconnect();
-        }
-        document.getElementById("chat").innerHTML += "<div><i>Disconnected</i></div>";
+    // ---------------- REST (Group Management) ----------------
+    function createGroup() {
+        const groupName = document.getElementById("newGroupName").value;
+        fetch(`${restUrl}/groups/create`, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({ groupName: groupName, createdBy: currentUser })
+        })
+        .then(res => res.json())
+        .then(data => showOp("Group created: " + JSON.stringify(data)))
+        .catch(err => showOp("Error creating group: " + err));
     }
 
-    function sendMessage() {
-        const userName = document.getElementById("userName").value;
-        const msg = document.getElementById("message").value;
+    function addMember() {
+        const groupName = document.getElementById("targetGroup").value;
+        const memberName = document.getElementById("memberName").value;
+
+        fetch(`${restUrl}/groups/${groupName}/add/${memberName}`, { method: "POST" })
+            .then(res => res.json())
+            .then(data => showOp("Member added: " + JSON.stringify(data)))
+            .catch(err => showOp("Error adding member: " + err));
+    }
+
+    function removeMember() {
+        const groupName = document.getElementById("targetGroup").value;
+        const memberName = document.getElementById("memberName").value;
+
+        fetch(`${restUrl}/groups/${groupName}/remove/${memberName}`, { method: "DELETE" })
+            .then(res => res.json())
+            .then(data => showOp("Member removed: " + JSON.stringify(data)))
+            .catch(err => showOp("Error removing member: " + err));
+    }
+
+    // ---------------- Messaging ----------------
+    function sendPublicMessage() {
+        const message = document.getElementById("publicMsg").value;
         stompClient.send("/app/chat.sendMessage", {}, JSON.stringify({
-            sender: userName,
-            content: msg,
+            sender: currentUser,
+            content: message,
             type: "CHAT"
         }));
     }
 
-   function sendPrivateMessage() {
-        const sender = document.getElementById("userName").value;
-        const recipient = prompt("Enter recipient username:"); // must fill this
-        const content = document.getElementById("message").value;
-
+    function sendPrivateMessage() {
+        const recipient = document.getElementById("recipient").value;
+        const message = document.getElementById("privateMsg").value;
         stompClient.send("/app/chat.setPrivateMessage", {}, JSON.stringify({
-            sender: sender,
+            sender: currentUser,
             recipient: recipient,
-            content: content,
+            content: message,
             type: "PRIVATE_MESSAGE"
         }));
-   }
+    }
+
+    function sendGroupMessage() {
+        const groupName = document.getElementById("groupName").value;
+        const message = document.getElementById("groupMsg").value;
+        stompClient.send("/app/chat.sendGroupMessage", {}, JSON.stringify({
+            sender: currentUser,
+            groupName: groupName,
+            content: message,
+            type: "GROUP_MESSAGE"
+        }));
+    }
+
+    // ---------------- Helpers ----------------
+    function showMessage(divId, msg) {
+        const div = document.getElementById(divId);
+        const p = document.createElement("p");
+        p.innerText = `[${msg.type}] ${msg.sender}: ${msg.content}`;
+        div.appendChild(p);
+    }
+
+    function showOp(text) {
+        const div = document.getElementById("groupOps");
+        const p = document.createElement("p");
+        p.innerText = text;
+        div.appendChild(p);
+    }
 </script>
+
 </body>
 </html>
-
-
-
-
