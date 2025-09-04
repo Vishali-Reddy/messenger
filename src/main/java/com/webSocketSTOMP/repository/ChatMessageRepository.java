@@ -11,20 +11,15 @@ import java.util.List;
 @Repository
 public interface ChatMessageRepository extends JpaRepository<ChatMessage, Long> {
 
-//    @Query("SELECT cm FROM ChatMessage cm WHERE cm.type = 'PRIVATE_MESSAGE' AND " +
-//            "((cm.sender = :user1 AND cm.recipient = :user2) OR (cm.sender = :user2 AND cm.recipient = :user1)) " +
-//            "ORDER BY cm.timeStamp ASC")
-//    List<ChatMessage> findPrivateMessagesBetweenTwoUsers(@Param("user1") String user1, @Param("user2") String user2);
+    // For private chats (user1 <-> user2)
+    @Query("SELECT m FROM ChatMessage m WHERE " +
+            "(m.sender = :user1 AND m.receiver = :user2) OR " +
+            "(m.sender = :user2 AND m.receiver = :user1) " +
+            "ORDER BY m.timestamp ASC")
+    List<ChatMessage> findPrivateMessagesBetweenTwoUsers(@Param("user1") String user1,
+                                                         @Param("user2") String user2);
 
-    /**
-     * Retrieves private messages exchanged between two users (both directions),
-     * filtered by type = 'PRIVATE_MESSAGE', ordered by timestamp.
-     */
-    @Query("SELECT cm FROM ChatMessage cm WHERE cm.type = 'PRIVATE_MESSAGE' AND " +
-            "((cm.sender = :user1 AND cm.recipient = :user2) OR (cm.sender = :user2 AND cm.recipient = :user1)) " +
-            "ORDER BY cm.timeStamp ASC")
-    List<ChatMessage> findPrivateMessagesBetweenTwoUsers(
-            @Param("user1") String user1,
-            @Param("user2") String user2
-    );
+    // For group chats
+    List<ChatMessage> findByGroupIdOrderByTimestampAsc(String groupName);
 }
+
